@@ -1,0 +1,552 @@
+[
+  {
+    "id": "laser-portable-marking-machine",
+    "name": "Laser Portable Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "Compact, easy-to-carry fiber laser marker for on-site and shop-floor marking.",
+    "specs": [],
+    "image": "assets/img/laser-portable.jpg",
+    "video": ""
+  },
+  {
+    "id": "desktop-fiber-laser-marking-machine",
+    "name": "Desktop Fiber Laser Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "",
+    "specs": [
+      "Average power 20 W, fiber optical laser source as per requirement",
+      "High speed galvo laser head",
+      "Optical lens with 100 × 100 mm marking window",
+      "Laser control card with user-friendly software",
+      "Automatic serial increment, month code, year code and more",
+      "Desktop table and column"
+    ],
+    "image": "assets/img/laser-desktop.jpg",
+    "video": "https://www.youtube.com/watch?v=sVbcGh8tmr0"
+  },
+  {
+    "id": "split-fiber-laser-marking-machine",
+    "name": "Split Fiber Laser Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "",
+    "specs": [
+      "Average power 20 W, fiber optical laser source as per requirement",
+      "Split type: laser unit separate from the marking head",
+      "High speed galvo laser head",
+      "Optical lens with 100 × 100 mm marking window",
+      "Automatic serial increment, month code, year code and more",
+      "Desktop table and column"
+    ],
+    "image": "assets/img/laser-split.jpg"
+  },
+  {
+    "id": "laser-split-with-enclosure-marking-machi",
+    "name": "Laser Split with Enclosure Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "Split laser marker with a protective enclosure for safer shop-floor operation.",
+    "specs": [],
+    "image": "assets/img/laser-split-enclosure.jpg"
+  },
+  {
+    "id": "all-in-one-laser-marking-machine-desktop",
+    "name": "All in One Laser Marking Machine (Desktop cum Portable)",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "",
+    "specs": [
+      "Average power 20 W, fiber optical laser source as per requirement",
+      "All in one design, use as desktop or portable unit",
+      "High speed galvo laser head",
+      "Optical lens with 100 × 100 mm marking window",
+      "Automatic serial increment, month code, year code and more",
+      "Desktop table and column"
+    ],
+    "image": "assets/img/laser-portable-integrated.jpg"
+  },
+  {
+    "id": "laser-portable-trolley-based-marking-mac",
+    "name": "Laser Portable Trolley Based Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "Trolley-mounted portable laser marker for marking large or heavy components in place.",
+    "specs": [],
+    "image": "assets/img/laser-trolley.jpg"
+  },
+  {
+    "id": "uv-laser-marking-machine",
+    "name": "UV Laser Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "UV laser marking for plastic parts, glass, coated surfaces and fine, high-contrast marks.",
+    "specs": [],
+    "image": "assets/img/laser-uv.jpg"
+  },
+  {
+    "id": "laser-integrated-with-conveyor-marking-m",
+    "name": "Laser Integrated with Conveyor Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "Conveyor-integrated laser marking for continuous, in-line production.",
+    "specs": [],
+    "image": "assets/img/laser-conveyor.jpg"
+  },
+  {
+    "id": "laser-on-the-fly-marking-machine",
+    "name": "Laser on the Fly Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "Marks products while they move on the line — no stop in production needed.",
+    "specs": [],
+    "image": "assets/img/laser-onfly.jpg"
+  },
+  {
+    "id": "automated-laser-marking-system",
+    "name": "Automated Laser Marking System",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "Automated marking cell with part handling, fixturing and control integration.",
+    "specs": [],
+    "image": "assets/img/laser-automated.jpg"
+  },
+  {
+    "id": "laser-pick-place-tag-feeder-name-plate-m",
+    "name": "Laser Pick & Place Tag Feeder Name Plate Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "Automatic tag feeding, marking and pick-and-place for nameplates and tags.",
+    "specs": [],
+    "image": "assets/img/laser-pickplace.jpg"
+  },
+  {
+    "id": "mini-laser-marking-handheld-battery-oper",
+    "name": "Mini Laser Marking Handheld Battery Operated Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "Battery-operated handheld mini laser marker for quick, portable marking tasks.",
+    "specs": [],
+    "image": "assets/img/laser-handheld.jpg"
+  },
+  {
+    "id": "mini-laser-marking-machine",
+    "name": "Mini Laser Marking Machine",
+    "category": "laser",
+    "tag": "Laser Marking",
+    "description": "Compact mini laser marking machine for small parts, labels and name plates.",
+    "specs": [],
+    "image": "assets/img/mini-laser.jpg"
+  },
+  {
+    "id": "dpc-120-pneumatic-pc-based-dot-peen-mark",
+    "name": "DPC-120 Pneumatic PC Based Dot Peen Marking Machine",
+    "category": "dotpeen",
+    "tag": "Dot Peen",
+    "description": "",
+    "specs": [
+      "Marking window 120 × 80 mm (optional 200 × 150 / 300 × 150 mm)",
+      "PC based software with TXT file link for part data",
+      "Desktop, column mounted (heavy duty column)",
+      "Air regulator with gauge up to 10 kg/cm²",
+      "Line and dot fonts, logos, symbols, arcs, graduated scale",
+      "Programmable character size, serial counter, depth adjustment",
+      "Power supply 230V AC"
+    ],
+    "image": "assets/img/dotpeen-pneumatic.jpg"
+  },
+  {
+    "id": "dpl-120-pneumatic-lcd-based-dot-peen-mar",
+    "name": "DPL-120 Pneumatic LCD Based Dot Peen Marking Machine",
+    "category": "dotpeen",
+    "tag": "Dot Peen",
+    "description": "",
+    "specs": [
+      "Marking window 120 × 80 mm (optional 200 × 150 / 300 × 150 mm)",
+      "LCD controller with touch screen, no PC needed",
+      "Desktop, column mounted (heavy duty column)",
+      "Air regulator with gauge up to 10 kg/cm²",
+      "Programmable character size, font type and serial counter",
+      "Logo, symbol, arc and graduated scale marking",
+      "Power supply 230V AC"
+    ],
+    "image": "assets/img/dotpeen-desktop.jpg"
+  },
+  {
+    "id": "del-120-desktop-electric-dot-peen-markin",
+    "name": "DEL-120 Desktop Electric Dot Peen Marking Machine",
+    "category": "dotpeen",
+    "tag": "Dot Peen",
+    "description": "",
+    "specs": [
+      "Bigger marking window 170 × 100 mm",
+      "LCD controller with touch screen",
+      "Electric solenoid coil, no compressed air needed",
+      "Desktop, column mounted (heavy duty column)",
+      "Programmable character size, font type and serial counter",
+      "Logo, symbol, arc and graduated scale marking",
+      "Power supply 230V AC"
+    ],
+    "image": "assets/img/dotpeen-electric.jpg"
+  },
+  {
+    "id": "ppll-120-pneumatic-portable-dot-peen-mar",
+    "name": "PPLL-120 Pneumatic Portable Dot Peen Marking Machine",
+    "category": "dotpeen",
+    "tag": "Dot Peen",
+    "description": "",
+    "specs": [
+      "Marking window 120 × 40 mm / 150 × 130 mm",
+      "LCD controller with touch screen in aluminium carry box",
+      "Electromagnetic clamping with round magnet",
+      "Suitable for chassis, tubes, plates and heavy parts",
+      "Air regulator with gauge up to 10 kg/cm²",
+      "Light to deep programmable marking",
+      "Power supply 230V AC"
+    ],
+    "image": "assets/img/dotpeen-portable.jpg"
+  },
+  {
+    "id": "pplc-120-portable-pneumatic-dot-peen-mar",
+    "name": "PPLC-120 Portable Pneumatic Dot Peen Marking Machine",
+    "category": "dotpeen",
+    "tag": "Dot Peen",
+    "description": "",
+    "specs": [
+      "Marking window 115 × 35 mm",
+      "Inbuilt LCD touch-screen controller, no PC needed",
+      "Air filter and regulator, pneumatic supply up to 5 bar",
+      "Line and dot marking, light to deep marking",
+      "User-friendly marking software",
+      "Power supply 230V AC"
+    ],
+    "image": "assets/img/dotpeen-pplc120.jpg"
+  },
+  {
+    "id": "pel-80-portable-electric-dot-peen-markin",
+    "name": "PEL-80 Portable Electric Dot Peen Marking Machine",
+    "category": "dotpeen",
+    "tag": "Dot Peen",
+    "description": "",
+    "specs": [
+      "Marking window 80 × 40 mm (also 120 × 30 mm)",
+      "LCD controller with touch screen",
+      "Light weight, light duty portable design",
+      "5 metre controller robotic cable",
+      "Marking depth up to 0.2 mm",
+      "No air and no PC needed, electric solenoid coil",
+      "Power supply 230V AC"
+    ],
+    "image": "assets/img/dotpeen-pel80.jpg"
+  },
+  {
+    "id": "pelb-120-battery-operated-electric-dot-p",
+    "name": "PELB-120 Battery Operated Electric Dot Peen Marking Machine",
+    "category": "dotpeen",
+    "tag": "Dot Peen",
+    "description": "",
+    "specs": [
+      "Marking window 120 × 30 mm or 90 × 30 mm",
+      "Lithium battery powered, no external power or air needed",
+      "Fully electric, hand-held and compact",
+      "Aluminium enclosure box for protection",
+      "Light to deep programmable marking",
+      "No PC needed, user-friendly software"
+    ],
+    "image": "assets/img/dotpeen-pelb120.jpg"
+  },
+  {
+    "id": "m-174-portable-dot-peen-marking-machine-",
+    "name": "M-174 Portable Dot Peen Marking Machine Without Controller",
+    "category": "dotpeen",
+    "tag": "Dot Peen",
+    "description": "",
+    "specs": [
+      "Marking window 50 × 30 mm / 120 × 30 mm",
+      "Electromagnetic clamping with round magnet",
+      "Light to deep programmable marking",
+      "Suitable for chassis, tubes, plates and heavy parts",
+      "Air regulator with gauge up to 10 kg/cm²",
+      "Power supply 230V AC"
+    ],
+    "image": "assets/img/dotpeen-no-controller.jpg"
+  },
+  {
+    "id": "portable-electric-dot-peen-marking-machi",
+    "name": "Portable Electric Dot Peen Marking Machine",
+    "category": "dotpeen",
+    "tag": "Dot Peen",
+    "description": "Portable electric dot peen marking machine with separate controller box. No compressed air needed.",
+    "specs": [],
+    "image": "assets/img/dotpeen-portable-electric.jpg"
+  },
+  {
+    "id": "co2-desktop-laser-marking-machine",
+    "name": "CO2 Desktop Laser Marking Machine",
+    "category": "co2",
+    "tag": "CO2 & Engraving",
+    "description": "Desktop CO2 laser marker for marking on non-metals, plastics, wood, glass and coated surfaces.",
+    "specs": [],
+    "image": "assets/img/co2-desktop.jpg"
+  },
+  {
+    "id": "co2-engraver-machine",
+    "name": "CO2 Engraver Machine",
+    "category": "co2",
+    "tag": "CO2 & Engraving",
+    "description": "CO2 laser engraving machine for cutting, engraving and marking applications.",
+    "specs": [],
+    "image": "assets/img/co2-engraver.jpg"
+  },
+  {
+    "id": "co2-laser-engraving-machine",
+    "name": "CO2 Laser Engraving Machine",
+    "category": "co2",
+    "tag": "CO2 & Engraving",
+    "description": "Laser engraving and cutting system for high-speed marking on cans and similar products.",
+    "specs": [],
+    "image": "assets/img/co2-engraving.jpg"
+  },
+  {
+    "id": "portable-laser-cleaning-machine",
+    "name": "Portable Laser Cleaning Machine",
+    "category": "cleaning",
+    "tag": "Cleaning, Welding & Cutting",
+    "description": "Portable laser cleaning for rust, paint, oil, coating and surface preparation.",
+    "specs": [],
+    "image": "assets/img/laser-cleaning.jpg"
+  },
+  {
+    "id": "mini-handheld-laser-welding-machine",
+    "name": "Mini Handheld Laser Welding Machine",
+    "category": "cleaning",
+    "tag": "Cleaning, Welding & Cutting",
+    "description": "Compact handheld laser welding machine for precise, clean welds.",
+    "specs": [],
+    "image": "assets/img/laser-welding.jpg"
+  },
+  {
+    "id": "all-in-one-cutting-cleaning-welding-mach",
+    "name": "All in One Cutting, Cleaning & Welding Machine",
+    "category": "cleaning",
+    "tag": "Cleaning, Welding & Cutting",
+    "description": "",
+    "specs": [
+      "Laser power 1500 W fiber laser, wavelength 1064 nm",
+      "Chiller cooling, 7 metre cable",
+      "Handheld gun with LCD touch-screen control",
+      "Cleaning width up to 40 mm, programmable cleaning speed",
+      "Cutting 0.2–4.5 mm and welding 0.4–4.5 mm (depends on material)",
+      "Scanning frequency up to 100 Hz, safety and maintenance indicator"
+    ],
+    "image": "assets/img/laser-cutting.jpg"
+  },
+  {
+    "id": "automatic-wire-cutting-stripping-twistin",
+    "name": "Automatic Wire Cutting, Stripping & Twisting Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Automatic wire cutting, stripping and twisting in one compact machine.",
+    "specs": [],
+    "image": "assets/img/wire-auto.png"
+  },
+  {
+    "id": "automatic-wire-stripping-cutting-machine",
+    "name": "Automatic Wire Stripping & Cutting Machine (Two Lane)",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Two-lane automatic wire cutting and stripping machine for higher output.",
+    "specs": [],
+    "image": "assets/img/wire-twolane.png"
+  },
+  {
+    "id": "20mm-wire-cutting-stripping-machine",
+    "name": "20mm Wire Cutting & Stripping Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Cutting and stripping machine for heavier wires up to 20 mm.",
+    "specs": [],
+    "image": "assets/img/wire-20mm.png"
+  },
+  {
+    "id": "heavy-duty-wire-stripping-machine",
+    "name": "Heavy Duty Wire Stripping Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Rugged wire stripping machine built for thick cables and continuous use.",
+    "specs": [],
+    "image": "assets/img/wire-heavy.png"
+  },
+  {
+    "id": "manual-pneumatic-wire-stripping-machine",
+    "name": "Manual Pneumatic Wire Stripping Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Pneumatic wire stripping machine with manual feed for simple, reliable operation.",
+    "specs": [],
+    "image": "assets/img/wire-pneumatic.png"
+  },
+  {
+    "id": "ws-24-p1-wire-stripping-machine",
+    "name": "WS-24-P1 Wire Stripping Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "",
+    "specs": [
+      "Manual and automatic wire stripping machine",
+      "Stripping range 0.2–20 mm, 7 holes, 11 blades",
+      "Dimensions L270 × W130 × H170 mm, weight 2.5 kg",
+      "Daily input 5–50 kg",
+      "Intelligent copper / aluminium extraction system"
+    ],
+    "image": "assets/img/wire-scrap-p1.jpg"
+  },
+  {
+    "id": "ws-24-p1m-wire-scrap-machine",
+    "name": "WS-24-P1M Wire Scrap Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "",
+    "specs": [
+      "Manual and automatic scrap wire stripping",
+      "Stripping range 0.2–20 mm, 11 holes, 5 blades",
+      "Motor 90 W, voltage 110V/220V (customisable)",
+      "Dimensions L450 × W175 × H185 mm, weight 8.5 kg",
+      "Daily input 50–300 kg"
+    ],
+    "image": "assets/img/wire-scrap-p1m.jpg"
+  },
+  {
+    "id": "ws-24-p37-wire-scrap-machine",
+    "name": "WS-24-P37 Wire Scrap Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "",
+    "specs": [
+      "Manual and automatic scrap wire stripping",
+      "Stripping range 1–30 mm, 10 holes, 9 blades",
+      "Motor 180 W, voltage 110V/220V (customisable)",
+      "Dimensions L460 × W260 × H325 mm, weight 20.5 kg",
+      "Daily input 300–400 kg"
+    ],
+    "image": "assets/img/wire-scrap-p37.jpg"
+  },
+  {
+    "id": "w24-wire-scrap-machine",
+    "name": "W24 Wire Scrap Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "",
+    "specs": [
+      "Manual and automatic scrap wire stripping",
+      "Stripping range 1–40 mm, 11 holes, 10 blades",
+      "Motor 0.75 kW, voltage 110V/220V (customisable)",
+      "Dimensions L625 × W350 × H415 mm, weight 43 kg",
+      "Daily input 400–500 kg"
+    ],
+    "image": "assets/img/wire-scrap-w24.jpg"
+  },
+  {
+    "id": "ws-24-p64-wire-scrap-machine",
+    "name": "WS-24-P64 Wire Scrap Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "",
+    "specs": [
+      "Manual and automatic scrap wire stripping",
+      "Stripping range 1–60 mm, 15 holes, front 6 + back 13 blades",
+      "Motor 3 kW, voltage 110V/220V (customisable)",
+      "Dimensions L650 × W740 × H1000 mm, weight 140 kg",
+      "Daily input 700–1000 kg"
+    ],
+    "image": "assets/img/wire-scrap-p64.jpg"
+  },
+  {
+    "id": "ws-24-p127-wire-scrap-machine",
+    "name": "WS-24-P127 Wire Scrap Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "",
+    "specs": [
+      "Manual and automatic scrap wire stripping",
+      "Stripping range 1–120 mm, 7 holes, 11 blades",
+      "Motor 3 kW, voltage 380V/480V (customisable)",
+      "Dimensions L810 × W530 × H1210 mm, weight 208 kg",
+      "Daily input 200–1200 kg"
+    ],
+    "image": "assets/img/wire-scrap-p127.jpg"
+  },
+  {
+    "id": "manual-wire-crimping-machine",
+    "name": "Manual Wire Crimping Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Manual crimping machine for terminals on small and medium wire sizes.",
+    "specs": [],
+    "image": "assets/img/wire-manual-crimp.png"
+  },
+  {
+    "id": "semi-automatic-wire-crimping-machine",
+    "name": "Semi Automatic Wire Crimping Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Semi-automatic wire crimping machine for consistent terminal crimps.",
+    "specs": [],
+    "image": "assets/img/wire-semi-crimp.png"
+  },
+  {
+    "id": "semi-automatic-crimping-machine",
+    "name": "Semi Automatic Crimping Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Semi-automatic crimping machine for production wire harness work.",
+    "specs": [],
+    "image": "assets/img/wire-semi-auto.jpg"
+  },
+  {
+    "id": "wire-crimping-applicator",
+    "name": "Wire Crimping Applicator",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Crimping applicator for use with terminal crimping machines.",
+    "specs": [],
+    "image": "assets/img/wire-applicator.png"
+  },
+  {
+    "id": "wire-cutting-stripping-crimping-welding-",
+    "name": "Wire Cutting, Stripping, Crimping & Welding Machine",
+    "category": "wire",
+    "tag": "Wire Processing",
+    "description": "Automatic wire cutting, stripping, crimping and welding machine for wire harness production.",
+    "specs": [],
+    "image": "assets/img/wire-cutting-welding.jpg"
+  },
+  {
+    "id": "handheld-inkjet-printer",
+    "name": "Handheld Inkjet Printer",
+    "category": "other",
+    "tag": "Other Equipment",
+    "description": "Handheld inkjet printer for batch codes, dates and text on cartons and parts. Screen control panel and ink cartridge.",
+    "specs": [],
+    "image": "assets/img/handheld-inkjet-printer.jpg"
+  },
+  {
+    "id": "zebra-scanner",
+    "name": "Zebra Scanner",
+    "category": "other",
+    "tag": "Other Equipment",
+    "description": "Zebra barcode scanner for part tracking, data recording and traceability.",
+    "specs": [],
+    "image": "assets/img/zebra-scanner.jpg"
+  },
+  {
+    "id": "air-compressor",
+    "name": "Air Compressor",
+    "category": "other",
+    "tag": "Other Equipment",
+    "description": "Air compressor for pneumatic marking machines and shop-floor air supply.",
+    "specs": [],
+    "image": "assets/img/air-compressor.jpg"
+  }
+]

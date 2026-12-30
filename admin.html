@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Perfect Mark Technology</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="images/logo.jpeg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="admin-body">
+
+<header class="admin-top">
+  <a class="brand" href="index.html">
+    <img class="brand-logo" src="assets/img/logo.png" alt="Perfect Mark Technology logo" width="54" height="46">
+    <span class="brand-text"><strong>Perfect Mark</strong><small>Technology</small></span>
+  </a>
+  <img class="nav-emblem admin-emblem" src="assets/img/logo-emblem.jpg" alt="Perfect Mark Technology emblem" width="54" height="46">
+  <span class="admin-badge">Admin Dashboard</span>
+  <div class="admin-top-actions">
+    <a href="index.html" target="_blank" rel="noopener">View Machine Page</a>
+    <button type="button" id="changePassBtn" hidden>New password</button>
+    <button type="button" id="logoutBtn" hidden>Logout</button>
+  </div>
+</header>
+
+<main class="admin-wrap">
+
+  <!-- Login -->
+  <section id="loginView" class="admin-card admin-login">
+    <h1>Admin login</h1>
+    <p>Enter the admin password to add, edit or delete machines shown on the customer Machine Page.</p>
+    <form id="loginForm" autocomplete="off">
+      <label class="ad-field"><span>Password</span>
+        <input type="password" id="loginPass" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary" type="submit" id="loginBtn">Login</button>
+      <button class="btn btn-ghost" type="button" id="forgotBtn" style="margin-left:8px">Forgot password?</button>
+      <p id="loginMsg" class="ad-msg" role="alert"></p>
+    </form>
+    <form id="resetForm" autocomplete="off" hidden>
+      <p class="ad-msg" style="margin-top:0">Enter the recovery key (shown in the local server window) and your new password.</p>
+      <label class="ad-field"><span>Recovery key</span>
+        <input type="password" id="resetKey" autocomplete="off" required>
+      </label>
+      <label class="ad-field"><span>New password (at least 6 characters)</span>
+        <input type="password" id="resetNew" autocomplete="new-password" minlength="6" required>
+      </label>
+      <label class="ad-field"><span>Confirm new password</span>
+        <input type="password" id="resetNew2" autocomplete="new-password" minlength="6" required>
+      </label>
+      <button class="btn btn-primary" type="submit" id="resetBtn">Set new password</button>
+      <button class="btn btn-ghost" type="button" id="resetBack" style="margin-left:8px">Back to login</button>
+      <p id="resetMsg" class="ad-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashView" hidden>
+    <div class="ad-tabs" id="adTabs" role="tablist" aria-label="Admin sections">
+      <button type="button" class="ad-tab active" data-tab="products" role="tab">Machines</button>
+      <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">Open Machine Page &nearr;</a>
+    </div>
+
+    <div id="tab-products" class="ad-panel">
+      <div class="ad-stats" id="adStats"></div>
+      <div class="ad-toolbar">
+        <input type="search" id="adSearch" placeholder="Search machines by name" aria-label="Search machines">
+        <select id="adCat" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option value="laser">Laser Marking</option>
+          <option value="dotpeen">Dot Peen Marking</option>
+          <option value="co2">CO2 &amp; Engraving</option>
+          <option value="cleaning">Cleaning, Welding &amp; Cutting</option>
+          <option value="wire">Wire Processing</option>
+          <option value="other">Other Equipment</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="addBtn" type="button">+ Add Product</button>
+        <button class="btn btn-ghost btn-sm" id="importBtn" type="button">Import from Products page</button>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <p id="dashMsg" class="ad-msg" role="status"></p>
+      <div id="adList" class="ad-list"></div>
+      <div id="adEmpty" class="ad-empty" hidden>No products yet. Click "Import from Products page" to load the current products, or click "+ Add Product" to add a new one.</div>
+    </div>
+
+    <div id="tab-content" class="ad-panel" hidden>
+      <div id="contentHead"></div>
+      <div id="contentBody"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Add / edit product -->
+<div class="ad-modal" id="adModal" hidden>
+  <div class="ad-modal-box" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+    <div class="ad-modal-head">
+      <h2 id="adModalTitle">Add product</h2>
+      <button type="button" class="ad-x" id="adClose" aria-label="Close">&times;</button>
+    </div>
+    <form id="adForm">
+      <input type="hidden" id="fId">
+      <div class="ad-row">
+        <label class="ad-field"><span>Product name *</span>
+          <input id="fName" required maxlength="140" placeholder="e.g. Desktop Fiber Laser Marking Machine">
+        </label>
+        <label class="ad-field"><span>Category *</span>
+          <select id="fCat">
+            <option value="laser">Laser Marking</option>
+            <option value="dotpeen">Dot Peen Marking</option>
+            <option value="co2">CO2 &amp; Engraving</option>
+            <option value="cleaning">Cleaning, Welding &amp; Cutting</option>
+            <option value="wire">Wire Processing</option>
+            <option value="other">Other Equipment</option>
+          </select>
+        </label>
+      </div>
+      <label class="ad-field"><span>Upload photo</span>
+        <input type="file" id="fFile" accept="image/jpeg,image/png,image/webp,image/gif">
+      </label>
+      <div class="ad-imgprev">
+        <img id="prevImg" alt="Product photo preview" hidden>
+        <span id="prevNote">No photo selected</span>
+      </div>
+      <label class="ad-field"><span>Or photo path / link</span>
+        <input id="fImage" placeholder="assets/img/laser-portable.jpg or https://...">
+      </label>
+      <label class="ad-field"><span>YouTube video link (optional)</span>
+        <input id="fVideo" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/...">
+      </label>
+      <p class="ad-msg" style="margin-top:-6px;margin-bottom:12px">The Machine Page shows a YouTube video button for this machine when a link is set.</p>
+      <div class="ad-form-actions">
+        <button type="submit" class="btn btn-primary" id="adSave">Save product</button>
+        <button type="button" class="btn btn-ghost" id="adCancel">Cancel</button>
+        <span id="adFormMsg" class="ad-msg"></span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add / edit page content item -->
+<div class="ad-modal" id="cModal" hidden>
+  <div class="ad-modal-box" role="dialog" aria-modal="true" aria-labelledby="cModalTitle">
+    <div class="ad-modal-head">
+      <h2 id="cModalTitle">Edit</h2>
+      <button type="button" class="ad-x" id="cClose" aria-label="Close">&times;</button>
+    </div>
+    <form id="cForm">
+      <div id="cFields"></div>
+      <div class="ad-form-actions">
+        <button type="submit" class="btn btn-primary" id="cSave">Save</button>
+        <button type="button" class="btn btn-ghost" id="cCancel">Cancel</button>
+        <span id="cFormMsg" class="ad-msg"></span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Change password -->
+<div class="ad-modal" id="pModal" hidden>
+  <div class="ad-modal-box" style="max-width:440px" role="dialog" aria-modal="true" aria-labelledby="pModalTitle">
+    <div class="ad-modal-head">
+      <h2 id="pModalTitle">Change admin password</h2>
+      <button type="button" class="ad-x" id="pClose" aria-label="Close">&times;</button>
+    </div>
+    <form id="pForm" autocomplete="off">
+      <label class="ad-field"><span>New password (at least 6 characters)</span>
+        <input type="password" id="pNew" autocomplete="new-password" minlength="6" required>
+      </label>
+      <label class="ad-field"><span>Confirm new password</span>
+        <input type="password" id="pNew2" autocomplete="new-password" minlength="6" required>
+      </label>
+      <div class="ad-form-actions">
+        <button type="submit" class="btn btn-primary" id="pSave">Save new password</button>
+        <button type="button" class="btn btn-ghost" id="pCancel">Cancel</button>
+        <span id="pMsg" class="ad-msg"></span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="ad-toast" hidden></div>
+
+<script src="assets/content.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

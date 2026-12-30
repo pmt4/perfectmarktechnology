@@ -1,0 +1,9 @@
+{
+  "name": "perfectmarktechnology-site",
+  "private": true,
+  "type": "module",
+  "description": "Perfect Mark Technology site with local Node admin server",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

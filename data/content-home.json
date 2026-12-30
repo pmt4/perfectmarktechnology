@@ -1,0 +1,246 @@
+{
+  "hero": {
+    "badge": "Established 2018 · Pune, Maharashtra, India",
+    "title": "Industrial laser marking, Dot peen marking & wire *automation* solutions & industrial software",
+    "text": "Perfect Mark Technology builds laser marking, dot peen marking, laser cleaning, welding and cutting machines — plus wire cutting, stripping, crimping and soldering systems. We deliver complete turnkey projects, from process study to customised software and automation.",
+    "btn1Text": "Explore Products",
+    "btn1Href": "products.html",
+    "btn2Text": "Talk to an Expert",
+    "btn2Href": "contact.html"
+  },
+  "stats": [
+    {
+      "id": "stat-1",
+      "value": "2018",
+      "label": "Established in Pune"
+    },
+    {
+      "id": "stat-2",
+      "value": "20+",
+      "label": "Years of leadership experience"
+    },
+    {
+      "id": "stat-3",
+      "value": "6",
+      "label": "Product lines"
+    },
+    {
+      "id": "stat-4",
+      "value": "Turnkey",
+      "label": "Project delivery model"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-1",
+      "image": "assets/img/laser-portable.jpg",
+      "imageAlt": "Laser marking machine",
+      "title": "Laser Marking Machines",
+      "text": "Portable, desktop, split, trolley-based, conveyor-integrated and automated laser marking systems, including UV and CO2 models.",
+      "href": "products.html#laser",
+      "linkLabel": "View products"
+    },
+    {
+      "id": "cat-2",
+      "image": "assets/img/dotpeen-chassis.jpg",
+      "imageAlt": "Dot peen marking machine",
+      "title": "Dot Peen Marking Machines",
+      "text": "Pneumatic and electric dot peen markers — portable, LCD, PC-based, rotary controller, flange and chassis marking machines.",
+      "href": "products.html#dotpeen",
+      "linkLabel": "View products"
+    },
+    {
+      "id": "cat-3",
+      "image": "assets/img/co2-engraver.jpg",
+      "imageAlt": "CO2 laser engraver",
+      "title": "CO2 Laser & Engraving",
+      "text": "CO2 desktop laser marking and engraving machines for marking, cutting and engraving on non-metals and coated surfaces.",
+      "href": "products.html#co2",
+      "linkLabel": "View products"
+    },
+    {
+      "id": "cat-4",
+      "image": "assets/img/laser-cleaning.jpg",
+      "imageAlt": "Portable laser cleaning machine",
+      "title": "Laser Cleaning, Welding & Cutting",
+      "text": "Portable laser cleaning machines, automatic laser welding desks and an all-in-one cutting, cleaning and welding unit.",
+      "href": "products.html#cleaning",
+      "linkLabel": "View products"
+    },
+    {
+      "id": "cat-5",
+      "image": "assets/img/wire-auto.png",
+      "imageAlt": "Automatic wire cutting, stripping and crimping machine",
+      "title": "Wire Cutting, Stripping & Crimping",
+      "text": "Automatic wire cutting and stripping machines, crimping machines, applicators, scrap stripping and heavy duty models.",
+      "href": "products.html#wire",
+      "linkLabel": "View products"
+    },
+    {
+      "id": "cat-6",
+      "image": "assets/img/laser-enclosure.jpg",
+      "imageAlt": "Turnkey marking automation project",
+      "title": "Turnkey Projects & Automation",
+      "text": "Customised marking cells with vision, gauging, PLC, HMI, loading and unloading, fixtures and customer-specific software.",
+      "href": "contact.html",
+      "linkLabel": "Discuss your project"
+    }
+  ],
+  "about": {
+    "eyebrow": "About Us",
+    "title": "Traceability and laser solutions, built around your process",
+    "p1": "Established in 2018 in Pune under the leadership of Director Mr. Shital Jain (B.E. Electronics, MBA), Perfect Mark Technology focuses on industrial traceability and identification products and laser solutions.",
+    "p2": "We offer high-traceability products from pneumatic and electric dot peen marking machines to laser marking systems, and we add laser cleaning, welding and cutting plus wire cutting, stripping, crimping and soldering solutions. We take turnkey projects for every product we make.",
+    "checks": [
+      "Detailed study of your process before we recommend",
+      "Standard machines and fully customised automation",
+      "Skilled, experienced and trained in-house team"
+    ],
+    "image": "assets/img/laser-enclosure.jpg",
+    "imageAlt": "Enclosed laser marking system by Perfect Mark Technology",
+    "tagTitle": "Since 2018",
+    "tagText": "Young, focused and driven by traceability technology",
+    "btnText": "More About Us",
+    "btnHref": "about.html"
+  },
+  "features": [
+    {
+      "id": "feature-1",
+      "title": "Turnkey delivery",
+      "text": "From process study and fixture design to installation and commissioning — one team owns the full project."
+    },
+    {
+      "id": "feature-2",
+      "title": "Custom automation",
+      "text": "Vision systems, gauging, PLC and HMI control, loading and unloading, clamping and holding — all integrated as needed."
+    },
+    {
+      "id": "feature-3",
+      "title": "Quality first",
+      "text": "Innovative design and durable construction give our machines a long service life and consistent marking quality."
+    },
+    {
+      "id": "feature-4",
+      "title": "On-time delivery",
+      "text": "Clear project plans and timely completion of orders keep your production schedule on track."
+    },
+    {
+      "id": "feature-5",
+      "title": "Experienced team",
+      "text": "Highly professional, experienced and skilled engineers who understand industrial marking and wire processing."
+    },
+    {
+      "id": "feature-6",
+      "title": "Transparent service",
+      "text": "Straightforward dealings and market-leading prices. A satisfied customer is our best business strategy."
+    }
+  ],
+  "projects": [
+    {
+      "id": "highlight-1",
+      "num": "01",
+      "title": "Fully automatic crankshaft marking",
+      "text": "Integrated with vision system, gauging system, PLC control and customer-oriented customised software."
+    },
+    {
+      "id": "highlight-2",
+      "num": "02",
+      "title": "Fully automatic camshaft marking",
+      "text": "Integrated with vision system, gauging system, PLC control and customer-oriented customised software."
+    },
+    {
+      "id": "highlight-3",
+      "num": "03",
+      "title": "GSM remote monitoring controller",
+      "text": "Remote humidity and temperature monitoring controller for industrial environments."
+    },
+    {
+      "id": "highlight-4",
+      "num": "04",
+      "title": "Automatic wire processing system",
+      "text": "Wire cutting, stripping and crimping system integrated with a laser welding machine and camera-based inspection."
+    },
+    {
+      "id": "highlight-5",
+      "num": "05",
+      "title": "Customised dot peen & laser marking machines",
+      "text": "Flange marking, cylinder neck marking, name plate marking stations and trolley-based portable laser markers built for each customer process."
+    },
+    {
+      "id": "highlight-6",
+      "num": "06",
+      "title": "Electric two-wheeler chassis marking",
+      "text": "Full automatic chassis marking with hydraulic bushing press, PLC, HMI, custom software, printer, scanner, web server integration and automatic loading, unloading, clamping and fixturing."
+    }
+  ],
+  "director": {
+    "eyebrow": "From the Desk of the Director",
+    "title": "Our promise",
+    "photo": "assets/img/director.jpg",
+    "photoAlt": "Shital Jain, Director, Perfect Mark Technology",
+    "visionTitle": "Our vision",
+    "visionQuote": "To become a globally leading and reputed organisation, respected by all stakeholders — customers, employees, partners and society. To achieve profit by providing the best products, technology and services to customers, by practising business ethics and by becoming useful to society.",
+    "promiseTitle": "It’s a promise!",
+    "promiseQuote": "As we grow, it is the trust of all stakeholders that defines us, and we will always live up to it. With each day, PMT constantly endeavours to achieve perfection and excellence in work, with equal importance to research and technology advancement.",
+    "name": "Shital Jain",
+    "role": "Director, Perfect Mark Technology · B.E. Electronics, MBA"
+  },
+  "clients": [
+    {
+      "id": "home-logo-1",
+      "image": "assets/img/clients/logo1.png",
+      "alt": "Client logo"
+    },
+    {
+      "id": "home-logo-2",
+      "image": "assets/img/clients/logo2.png",
+      "alt": "Client logo"
+    },
+    {
+      "id": "home-logo-3",
+      "image": "assets/img/clients/logo3.png",
+      "alt": "Client logo"
+    },
+    {
+      "id": "home-logo-4",
+      "image": "assets/img/clients/logo4.png",
+      "alt": "Client logo"
+    },
+    {
+      "id": "home-logo-5",
+      "image": "assets/img/clients/logo5.png",
+      "alt": "Client logo"
+    },
+    {
+      "id": "home-logo-6",
+      "image": "assets/img/clients/logo6.png",
+      "alt": "Client logo"
+    },
+    {
+      "id": "home-logo-7",
+      "image": "assets/img/clients/logo7.png",
+      "alt": "Client logo"
+    },
+    {
+      "id": "home-logo-8",
+      "image": "assets/img/clients/logo8.png",
+      "alt": "Client logo"
+    },
+    {
+      "id": "home-logo-9",
+      "image": "assets/img/clients/logo9.png",
+      "alt": "Client logo"
+    },
+    {
+      "id": "home-logo-10",
+      "image": "assets/img/clients/logo10.png",
+      "alt": "Client logo"
+    }
+  ],
+  "cta": {
+    "title": "Ready to mark your next part?",
+    "text": "Call us or send your requirement. Our team will study your process and recommend the right machine or turnkey system.",
+    "btnText": "Get a Quote",
+    "btnHref": "contact.html"
+  }
+}
