@@ -83,7 +83,9 @@
       ? '<button type="button" class="yt-btn yt-open" data-yt="' + escHtml(ytId) + '">' + YT_SVG + "YouTube video</button>"
       : '<a class="yt-btn" href="' + escHtml(yt || "https://youtube.com/channel/UC8psp5Tst8Qw0CZtGLx1ivw") + '" target="_blank" rel="noopener">' + YT_SVG + "YouTube video</a>";
     var waText = "Hello, I want to know more about the " + String(p.name || "machine") + ".";
-    var waBtn = '<a class="wa-btn" href="https://wa.me/917218448693?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener">' + WA_SVG + "WhatsApp</a>";
+    var waBtn = '<a class="wa-btn" href="https://wa.me/917218448693?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener" data-wa-pdf' +
+      ' data-name="' + escHtml(p.name || "Machine") + '" data-img="' + escHtml(img) + '" data-video="' + escHtml(yt) + '">' +
+      WA_SVG + "WhatsApp PDF</a>";
     return '<article class="product-card reveal in" data-cat="' + escHtml(p.category || "laser") + '">' +
       '<div class="product-media"><img src="' + escHtml(img) + '" alt="' + escHtml(p.name || "") + '" loading="lazy"></div>' +
       '<div class="product-body">' +
@@ -212,6 +214,240 @@
     vModal.addEventListener("click", function (e) { if (e.target === vModal) closeVideo(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !vModal.hidden) closeVideo(); });
   }
+
+  // ---------- Machine PDF (photo + YouTube link) sent on WhatsApp ----------
+  var WA_NUMBER = "917218448693";
+  var YT_CHANNEL = "https://youtube.com/channel/UC8psp5Tst8Qw0CZtGLx1ivw";
+
+  function asciiText(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
+      .replace(/[\u2013\u2014]/g, "-").replace(/\u00d7/g, "x").replace(/\u00b2/g, "2")
+      .replace(/[^\x20-\x7e]/g, "?");
+  }
+  function pdfEsc(s) {
+    return asciiText(s).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  }
+  function slugText(s) {
+    return String(s || "machine").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "machine";
+  }
+  function wrapPdfText(text, fontSize, bold, maxW) {
+    var words = asciiText(text).split(/\s+/).filter(Boolean);
+    var perChar = fontSize * (bold ? 0.56 : 0.52);
+    var out = [];
+    var line = "";
+    words.forEach(function (w) {
+      var test = line ? line + " " + w : w;
+      if (line && test.length * perChar > maxW) { out.push(line); line = w; }
+      else { line = test; }
+    });
+    if (line) out.push(line);
+    return out.length ? out : [""];
+  }
+
+  // Convert the machine photo to JPEG bytes so it can be put in the PDF.
+  function loadImageJpeg(src) {
+    return new Promise(function (resolve) {
+      if (!src) { resolve(null); return; }
+      var direct = src.indexOf("data:") === 0 || src.indexOf("blob:") === 0;
+      var blobPromise = direct ? Promise.resolve(null) : fetch(src, { mode: "cors" }).then(function (r) {
+        if (!r.ok) throw new Error("img");
+        return r.blob();
+      }).catch(function () { return null; });
+      blobPromise.then(function (blob) {
+        var url = blob ? URL.createObjectURL(blob) : src;
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var maxW = 900, maxH = 900;
+            var sc = Math.min(1, maxW / img.naturalWidth, maxH / img.naturalHeight);
+            var w = Math.max(1, Math.round(img.naturalWidth * sc));
+            var h = Math.max(1, Math.round(img.naturalHeight * sc));
+            var cv = document.createElement("canvas");
+            cv.width = w; cv.height = h;
+            var ctx = cv.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            if (blob) URL.revokeObjectURL(url);
+            cv.toBlob(function (jpg) {
+              if (!jpg) { resolve(null); return; }
+              jpg.arrayBuffer().then(function (buf) {
+                resolve({ bytes: new Uint8Array(buf), w: w, h: h });
+              }).catch(function () { resolve(null); });
+            }, "image/jpeg", 0.86);
+          } catch (err) {
+            if (blob) URL.revokeObjectURL(url);
+            resolve(null);
+          }
+        };
+        img.onerror = function () { if (blob) URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      });
+    });
+  }
+
+  // Build a one-page A4 PDF with the machine photo and the YouTube link. No library needed.
+  function buildPdf(name, ytUrl, img) {
+    var te = new TextEncoder();
+    var chunks = [];
+    var len = 0;
+    var offsets = [];
+    function push(x) {
+      var b = typeof x === "string" ? te.encode(x) : x;
+      chunks.push(b);
+      len += b.length;
+    }
+    function addObj(n, body) {
+      offsets[n] = len;
+      push(n + " 0 obj\n" + body + "\nendobj\n");
+    }
+    function num(v) { return String(Math.round(v * 100) / 100); }
+    var PAGE_W = 595, PAGE_H = 842;
+    var L = 50, R = 545, CW = R - L;
+
+    // Page text: brand, title, YouTube link, footer
+    var brand = "PERFECT MARK TECHNOLOGY";
+    var titleLines = wrapPdfText(name || "Machine", 20, true, CW);
+    if (titleLines.length > 2) { titleLines = titleLines.slice(0, 2); titleLines[1] = titleLines[1].slice(0, -3) + "..."; }
+
+    var y = 770;
+    var content = [];
+    content.push("q 0.07 0.53 0.25 rg " + L + " 812 44 5 re f Q");
+    content.push("BT /F1 10 Tf 0.36 0.41 0.48 rg " + L + " 796 Td (" + pdfEsc(brand) + ") Tj ET");
+    y = 760;
+    titleLines.forEach(function (line) {
+      content.push("BT /F2 20 Tf 0.05 0.08 0.13 rg " + L + " " + num(y) + " Td (" + pdfEsc(line) + ") Tj ET");
+      y -= 26;
+    });
+
+    var imgTop = y - 6;
+    var drawImg = null;
+    if (img && img.bytes && img.bytes.length) {
+      var maxH = imgTop - 150;
+      var sc = Math.min(CW / img.w, maxH / img.h, 1);
+      var iw = img.w * sc, ih = img.h * sc;
+      var ix = L + (CW - iw) / 2;
+      var iy = imgTop - ih;
+      content.push("q " + num(iw) + " 0 0 " + num(ih) + " " + num(ix) + " " + num(iy) + " cm /Im1 Do Q");
+      content.push("0.86 0.89 0.93 RG 0.8 w " + num(ix) + " " + num(iy) + " " + num(iw) + " " + num(ih) + " re S");
+      drawImg = { w: img.w, h: img.h, bytes: img.bytes };
+      y = iy - 34;
+    } else {
+      y = imgTop - 20;
+    }
+    if (y < 96) y = 96;
+
+    var url = asciiText(ytUrl || YT_CHANNEL);
+    content.push("BT /F2 11 Tf 0.05 0.08 0.13 rg " + L + " " + num(y + 18) + " Td (YouTube video link:) Tj ET");
+    content.push("BT /F1 12 Tf 0.07 0.53 0.25 rg " + L + " " + num(y) + " Td (" + pdfEsc(url) + ") Tj ET");
+    var linkW = Math.min(CW, url.length * 6.4);
+
+    content.push("0.86 0.89 0.93 RG 0.8 w " + L + " 68 " + CW + " 0 l S");
+    content.push("BT /F1 9 Tf 0.36 0.41 0.48 rg " + L + " 52 Td (Perfect Mark Technology  |  Kondhwa, Pune, India  |  +91 72184 48693  |  wa.me/" + WA_NUMBER + ") Tj ET");
+    var stream = content.join("\n") + "\n";
+
+    var pageRes = "<< /Font << /F1 4 0 R /F2 5 0 R >>" + (drawImg ? " /XObject << /Im1 7 0 R >>" : "") + " >>";
+    var pageObj = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PAGE_W + " " + PAGE_H + "] /Resources " + pageRes +
+      (url ? " /Annots [8 0 R]" : "") + " /Contents 6 0 R >>";
+
+    push("%PDF-1.4\n");
+    addObj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    addObj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    addObj(3, pageObj);
+    addObj(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    addObj(5, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    addObj(6, "<< /Length " + te.encode(stream).length + " >>\nstream\n" + stream + "endstream");
+    if (drawImg) {
+      // The image object holds JPEG bytes, so write it by hand.
+      offsets[7] = len;
+      push("7 0 obj\n<< /Type /XObject /Subtype /Image /Width " + drawImg.w + " /Height " + drawImg.h +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + drawImg.bytes.length + " >>\nstream\n");
+      push(drawImg.bytes);
+      push("\nendstream\nendobj\n");
+    }
+    addObj(8, "<< /Type /Annot /Subtype /Link /Rect [" + L + " " + num(y - 4) + " " + num(L + linkW) + " " + num(y + 13) +
+      "] /Border [0 0 0] /A << /S /URI /URI (" + pdfEsc(url) + ") >> >>");
+
+    var maxObj = 8;
+    var xrefPos = len;
+    var xref = "xref\n0 " + (maxObj + 1) + "\n0000000000 65535 f \n";
+    for (var i = 1; i <= maxObj; i++) {
+      var off = offsets[i] || 0;
+      var s = String(off);
+      while (s.length < 10) s = "0" + s;
+      xref += s + " 00000 n \n";
+    }
+    xref += "trailer\n<< /Size " + (maxObj + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n";
+    push(xref);
+
+    var out = new Uint8Array(len);
+    var pos = 0;
+    chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+    return out;
+  }
+
+  var pdfToast = document.createElement("div");
+  pdfToast.className = "pdf-toast";
+  pdfToast.hidden = true;
+  document.body.appendChild(pdfToast);
+  var pdfToastTimer = null;
+  function showPdfToast(msg, ms) {
+    pdfToast.textContent = msg;
+    pdfToast.hidden = false;
+    clearTimeout(pdfToastTimer);
+    pdfToastTimer = setTimeout(function () { pdfToast.hidden = true; }, ms || 6000);
+  }
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
+  }
+  var canShareFiles = !!(navigator.canShare && window.File && /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-wa-pdf]") : null;
+    if (!btn) return;
+    e.preventDefault();
+    var name = btn.getAttribute("data-name") || "Machine";
+    var img = btn.getAttribute("data-img") || "";
+    var video = btn.getAttribute("data-video") || "";
+    var fileName = slugText(name) + ".pdf";
+    var waText = "Hello, I want to know more about the " + name + ". The photo and YouTube link are in the PDF.";
+    var waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waText);
+
+    // Desktop: open the WhatsApp chat now, because the browser needs a click to allow a new tab.
+    if (!canShareFiles) window.open(waUrl, "_blank", "noopener");
+    showPdfToast("Making the PDF...", 30000);
+
+    loadImageJpeg(img).then(function (photo) {
+      var bytes = buildPdf(name, video || YT_CHANNEL, photo);
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      if (canShareFiles) {
+        var file;
+        try { file = new File([blob], fileName, { type: "application/pdf" }); } catch (err) { file = null; }
+        if (file && navigator.canShare({ files: [file] })) {
+          return navigator.share({ files: [file], title: name, text: waText }).then(function () {
+            showPdfToast("PDF ready. Pick WhatsApp in the share list.", 8000);
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") { showPdfToast("Share cancelled.", 3000); return; }
+            downloadBlob(blob, fileName);
+            window.open(waUrl, "_blank", "noopener");
+            showPdfToast("PDF downloaded. Attach it to the WhatsApp chat.", 8000);
+          });
+        }
+      }
+      downloadBlob(blob, fileName);
+      showPdfToast("PDF downloaded (" + fileName + "). Attach it to the WhatsApp chat.", 8000);
+    }).catch(function () {
+      showPdfToast("Could not make the PDF. Please try again.", 5000);
+    });
+  });
 
   // Floating quick actions: WhatsApp, Call, Back to top
   var actions = document.createElement("div");
