@@ -245,44 +245,116 @@
     return out.length ? out : [""];
   }
 
-  // Convert the machine photo to JPEG bytes so it can be put in the PDF.
-  function loadImageJpeg(src) {
+  // Get the photo file as bytes. Try fetch first, then XHR.
+  function imageBytes(src) {
+    if (src.indexOf("data:") === 0) {
+      try {
+        var comma = src.indexOf(",");
+        var meta = src.slice(0, comma);
+        var body = src.slice(comma + 1);
+        if (/;base64/i.test(meta)) {
+          var bin = atob(body);
+          var arr = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          return Promise.resolve(arr);
+        }
+        return Promise.resolve(new TextEncoder().encode(decodeURIComponent(body)));
+      } catch (err) {
+        return Promise.resolve(null);
+      }
+    }
+    function xhrBytes() {
+      return new Promise(function (resolve) {
+        try {
+          var x = new XMLHttpRequest();
+          x.open("GET", src, true);
+          x.responseType = "arraybuffer";
+          x.onload = function () {
+            resolve(x.status >= 200 && x.status < 300 && x.response ? new Uint8Array(x.response) : null);
+          };
+          x.onerror = function () { resolve(null); };
+          x.send();
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+    if (!window.fetch) return xhrBytes();
+    return fetch(src, { cache: "no-store" }).then(function (r) {
+      return r.ok ? r.arrayBuffer() : null;
+    }).then(function (buf) {
+      return buf && buf.byteLength ? new Uint8Array(buf) : xhrBytes();
+    }).catch(function () { return xhrBytes(); });
+  }
+
+  // Read the size of a JPEG from its header, without a canvas.
+  function jpegInfo(bytes) {
+    if (!bytes || bytes.length < 4 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) return null;
+    var i = 2;
+    while (i + 9 < bytes.length) {
+      if (bytes[i] !== 0xFF) { i++; continue; }
+      var m = bytes[i + 1];
+      if (m === 0xFF) { i++; continue; }
+      if (m === 0xD8 || m === 0xD9 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)) { i += 2; continue; }
+      var len = (bytes[i + 2] << 8) | bytes[i + 3];
+      if (m === 0xC0 || m === 0xC1 || m === 0xC2) {
+        var h = (bytes[i + 5] << 8) | bytes[i + 6];
+        var w = (bytes[i + 7] << 8) | bytes[i + 8];
+        var parts = bytes[i + 9];
+        return w && h ? { w: w, h: h, parts: parts } : null;
+      }
+      if (len < 2) return null;
+      i += 2 + len;
+    }
+    return null;
+  }
+
+  // Draw the photo on a canvas to make a small JPEG. Resolves null if the canvas fails.
+  function toJpegViaCanvas(src, blob) {
     return new Promise(function (resolve) {
-      if (!src) { resolve(null); return; }
-      var direct = src.indexOf("data:") === 0 || src.indexOf("blob:") === 0;
-      var blobPromise = direct ? Promise.resolve(null) : fetch(src, { mode: "cors" }).then(function (r) {
-        if (!r.ok) throw new Error("img");
-        return r.blob();
-      }).catch(function () { return null; });
-      blobPromise.then(function (blob) {
-        var url = blob ? URL.createObjectURL(blob) : src;
-        var img = new Image();
-        img.onload = function () {
-          try {
-            var maxW = 900, maxH = 900;
-            var sc = Math.min(1, maxW / img.naturalWidth, maxH / img.naturalHeight);
-            var w = Math.max(1, Math.round(img.naturalWidth * sc));
-            var h = Math.max(1, Math.round(img.naturalHeight * sc));
-            var cv = document.createElement("canvas");
-            cv.width = w; cv.height = h;
-            var ctx = cv.getContext("2d");
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
-            if (blob) URL.revokeObjectURL(url);
-            cv.toBlob(function (jpg) {
-              if (!jpg) { resolve(null); return; }
-              jpg.arrayBuffer().then(function (buf) {
-                resolve({ bytes: new Uint8Array(buf), w: w, h: h });
-              }).catch(function () { resolve(null); });
-            }, "image/jpeg", 0.86);
-          } catch (err) {
-            if (blob) URL.revokeObjectURL(url);
-            resolve(null);
-          }
-        };
-        img.onerror = function () { if (blob) URL.revokeObjectURL(url); resolve(null); };
-        img.src = url;
+      var url = blob ? URL.createObjectURL(blob) : src;
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var maxW = 900, maxH = 900;
+          var sc = Math.min(1, maxW / img.naturalWidth, maxH / img.naturalHeight);
+          var w = Math.max(1, Math.round(img.naturalWidth * sc));
+          var h = Math.max(1, Math.round(img.naturalHeight * sc));
+          var cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          var ctx = cv.getContext("2d");
+          if (!ctx) { if (blob) URL.revokeObjectURL(url); resolve(null); return; }
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          if (blob) URL.revokeObjectURL(url);
+          cv.toBlob(function (jpg) {
+            if (!jpg) { resolve(null); return; }
+            jpg.arrayBuffer().then(function (buf) {
+              resolve({ bytes: new Uint8Array(buf), w: w, h: h });
+            }).catch(function () { resolve(null); });
+          }, "image/jpeg", 0.86);
+        } catch (err) {
+          if (blob) URL.revokeObjectURL(url);
+          resolve(null);
+        }
+      };
+      img.onerror = function () { if (blob) URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+
+  // Convert the machine photo to JPEG bytes so it can be put in the PDF.
+  // If the canvas fails (some browsers block it), put the JPEG file in the PDF as it is.
+  function loadImageJpeg(src) {
+    if (!src) return Promise.resolve(null);
+    return imageBytes(src).then(function (bytes) {
+      var info = bytes ? jpegInfo(bytes) : null;
+      var blob = bytes && bytes.length ? new Blob([bytes]) : null;
+      return toJpegViaCanvas(src, blob).then(function (photo) {
+        if (photo) return photo;
+        if (info && info.parts === 3) return { bytes: bytes, w: info.w, h: info.h };
+        return null;
       });
     });
   }
