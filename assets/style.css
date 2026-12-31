@@ -268,6 +268,11 @@ h1,h2,h3,h4{line-height:1.15;letter-spacing:-.02em;font-weight:800;color:var(--i
 .card-btns .link-arrow{margin-top:0}
 .pdf-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:320;background:#101828;color:#fff;font-size:.86rem;font-weight:600;line-height:1.35;padding:12px 20px;border-radius:999px;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
 .pdf-toast[hidden]{display:none}
+.pdf-done{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:325;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:16px 18px;width:min(360px,92vw);display:flex;flex-direction:column;gap:6px}
+.pdf-done[hidden]{display:none}
+.pdf-done-title{font-size:.92rem;font-weight:600;line-height:1.35}
+.pdf-done-note{font-size:.84rem;color:var(--muted);line-height:1.35}
+.pdf-done-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 
 /* Video popup */
 .vm-modal{position:fixed;inset:0;z-index:220;background:rgba(6,11,20,.9);display:none;align-items:center;justify-content:center;padding:20px}

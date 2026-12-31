@@ -431,6 +431,24 @@
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
   }
+  // Small box that shows after the PDF download starts, with a real button to open WhatsApp.
+  var pdfDone = document.createElement("div");
+  pdfDone.className = "pdf-done";
+  pdfDone.hidden = true;
+  pdfDone.innerHTML = '<p class="pdf-done-title"><strong data-pdf-title></strong> saved in Downloads.</p>' +
+    '<p class="pdf-done-note">Open WhatsApp and attach this PDF in the chat.</p>' +
+    '<div class="pdf-done-btns">' +
+      '<a class="btn btn-primary btn-sm" data-pdf-open target="_blank" rel="noopener">Open WhatsApp</a>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-pdf-close>Close</button>' +
+    "</div>";
+  document.body.appendChild(pdfDone);
+  pdfDone.querySelector("[data-pdf-close]").addEventListener("click", function () { pdfDone.hidden = true; });
+  function showPdfDone(fileName, waUrl) {
+    pdfDone.querySelector("[data-pdf-title]").textContent = fileName;
+    pdfDone.querySelector("[data-pdf-open]").href = waUrl;
+    pdfToast.hidden = true;
+    pdfDone.hidden = false;
+  }
   var canShareFiles = !!(navigator.canShare && window.File && /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
 
   document.addEventListener("click", function (e) {
@@ -444,8 +462,6 @@
     var waText = "Hello, I want to know more about the " + name + ". The photo and YouTube link are in the PDF.";
     var waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waText);
 
-    // Desktop: open the WhatsApp chat now, because the browser needs a click to allow a new tab.
-    if (!canShareFiles) window.open(waUrl, "_blank", "noopener");
     showPdfToast("Making the PDF...", 30000);
 
     loadImageJpeg(img).then(function (photo) {
@@ -460,13 +476,13 @@
           }).catch(function (err) {
             if (err && err.name === "AbortError") { showPdfToast("Share cancelled.", 3000); return; }
             downloadBlob(blob, fileName);
-            window.open(waUrl, "_blank", "noopener");
-            showPdfToast("PDF downloaded. Attach it to the WhatsApp chat.", 8000);
+            showPdfDone(fileName, waUrl);
           });
         }
       }
+      // Computer: save the PDF first. Do not open WhatsApp now, or the download can stop.
       downloadBlob(blob, fileName);
-      showPdfToast("PDF downloaded (" + fileName + "). Attach it to the WhatsApp chat.", 8000);
+      showPdfDone(fileName, waUrl);
     }).catch(function () {
       showPdfToast("Could not make the PDF. Please try again.", 5000);
     });
