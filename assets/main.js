@@ -287,7 +287,7 @@
     });
   }
 
-  // Build a one-page A4 PDF with the machine photo and the YouTube link. No library needed.
+  // Build a one-page PDF that looks like the machine card: photo, name, YouTube button.
   function buildPdf(name, ytUrl, img) {
     var te = new TextEncoder();
     var chunks = [];
@@ -303,52 +303,75 @@
       push(n + " 0 obj\n" + body + "\nendobj\n");
     }
     function num(v) { return String(Math.round(v * 100) / 100); }
-    var PAGE_W = 595, PAGE_H = 842;
-    var L = 50, R = 545, CW = R - L;
+    function rr(x, y, w, h, r) {
+      var c = r * 0.5523;
+      return num(x + r) + " " + num(y) + " m " +
+        num(x + w - r) + " " + num(y) + " l " +
+        num(x + w - r + c) + " " + num(y) + " " + num(x + w) + " " + num(y + r - c) + " " + num(x + w) + " " + num(y + r) + " c " +
+        num(x + w) + " " + num(y + h - r) + " l " +
+        num(x + w) + " " + num(y + h - r + c) + " " + num(x + w - r + c) + " " + num(y + h) + " " + num(x + w - r) + " " + num(y + h) + " c " +
+        num(x + r) + " " + num(y + h) + " l " +
+        num(x + r - c) + " " + num(y + h) + " " + num(x) + " " + num(y + h - r + c) + " " + num(x) + " " + num(y + h - r) + " c " +
+        num(x) + " " + num(y + r) + " l " +
+        num(x) + " " + num(y + r - c) + " " + num(x + r - c) + " " + num(y) + " " + num(x + r) + " " + num(y) + " c h";
+    }
 
-    // Page text: brand, title, YouTube link, footer
-    var brand = "PERFECT MARK TECHNOLOGY";
-    var titleLines = wrapPdfText(name || "Machine", 20, true, CW);
-    if (titleLines.length > 2) { titleLines = titleLines.slice(0, 2); titleLines[1] = titleLines[1].slice(0, -3) + "..."; }
+    var W = 420;
+    var M = 18, PAD = 18;
+    var cardW = W - 2 * M;
+    var innerX = M + PAD;
+    var innerW = cardW - 2 * PAD;
+    var photoH = 290;
+    var titleSize = 19, lineH = 25;
+    var titleLines = wrapPdfText(name || "Machine", titleSize, true, innerW);
+    var btnW = 150, btnH = 36, btnGap = 20;
 
-    var y = 770;
+    // Lay out from the top of the page, then set the page height to fit the card.
+    var photoTopT = M + PAD;
+    var photoBottomT = photoTopT + photoH;
+    var firstBaseT = photoBottomT + 16 + 14;
+    var afterTitleT = firstBaseT + (titleLines.length - 1) * lineH + 5;
+    var btnTopT = afterTitleT + btnGap;
+    var H = btnTopT + btnH + PAD + M;
+    function Y(t) { return H - t; }
+
     var content = [];
-    content.push("q 0.07 0.53 0.25 rg " + L + " 812 44 5 re f Q");
-    content.push("BT /F1 10 Tf 0.36 0.41 0.48 rg " + L + " 796 Td (" + pdfEsc(brand) + ") Tj ET");
-    y = 760;
-    titleLines.forEach(function (line) {
-      content.push("BT /F2 20 Tf 0.05 0.08 0.13 rg " + L + " " + num(y) + " Td (" + pdfEsc(line) + ") Tj ET");
-      y -= 26;
-    });
+    // Card body
+    content.push("q 1 1 1 rg 0.898 0.914 0.941 RG 1.2 w " + rr(M, M, cardW, H - 2 * M, 18) + " B Q");
+    // Photo box
+    content.push("q 0.957 0.969 0.98 rg " + rr(innerX, Y(photoBottomT), innerW, photoH, 12) + " f Q");
 
-    var imgTop = y - 6;
     var drawImg = null;
     if (img && img.bytes && img.bytes.length) {
-      var maxH = imgTop - 150;
-      var sc = Math.min(CW / img.w, maxH / img.h, 1);
+      var availW = innerW - 36, availH = photoH - 36;
+      var sc = Math.min(availW / img.w, availH / img.h);
       var iw = img.w * sc, ih = img.h * sc;
-      var ix = L + (CW - iw) / 2;
-      var iy = imgTop - ih;
+      var ix = innerX + (innerW - iw) / 2;
+      var iy = Y(photoTopT + 18 + (availH - ih) / 2 + ih);
       content.push("q " + num(iw) + " 0 0 " + num(ih) + " " + num(ix) + " " + num(iy) + " cm /Im1 Do Q");
-      content.push("0.86 0.89 0.93 RG 0.8 w " + num(ix) + " " + num(iy) + " " + num(iw) + " " + num(ih) + " re S");
       drawImg = { w: img.w, h: img.h, bytes: img.bytes };
-      y = iy - 34;
     } else {
-      y = imgTop - 20;
+      content.push("BT /F1 11 Tf 0.36 0.41 0.48 rg " + num(innerX + innerW / 2 - 38) + " " + num(Y(photoTopT + photoH / 2)) + " Td (Machine photo) Tj ET");
     }
-    if (y < 96) y = 96;
 
-    var url = asciiText(ytUrl || YT_CHANNEL);
-    content.push("BT /F2 11 Tf 0.05 0.08 0.13 rg " + L + " " + num(y + 18) + " Td (YouTube video link:) Tj ET");
-    content.push("BT /F1 12 Tf 0.07 0.53 0.25 rg " + L + " " + num(y) + " Td (" + pdfEsc(url) + ") Tj ET");
-    var linkW = Math.min(CW, url.length * 6.4);
+    // Machine name
+    titleLines.forEach(function (line, i) {
+      content.push("BT /F2 " + titleSize + " Tf 0.047 0.078 0.133 rg " + num(innerX) + " " + num(Y(firstBaseT + i * lineH)) + " Td (" + pdfEsc(line) + ") Tj ET");
+    });
 
-    content.push("0.86 0.89 0.93 RG 0.8 w " + L + " 68 " + CW + " 0 l S");
-    content.push("BT /F1 9 Tf 0.36 0.41 0.48 rg " + L + " 52 Td (Perfect Mark Technology  |  Kondhwa, Pune, India  |  +91 72184 48693  |  wa.me/" + WA_NUMBER + ") Tj ET");
+    // Red YouTube button
+    var btnY = Y(btnTopT + btnH);
+    content.push("q 1 0 0.2 rg " + rr(innerX, btnY, btnW, btnH, 18) + " f Q");
+    // Play icon inside the button
+    var iconX = innerX + 17, iconW = 17, iconH = 12, iconY = btnY + (btnH - iconH) / 2;
+    content.push("q 1 1 1 rg " + rr(iconX, iconY, iconW, iconH, 3) + " f Q");
+    content.push("q 1 0 0.2 rg " + num(iconX + 6.8) + " " + num(iconY + 3) + " m " + num(iconX + 11.6) + " " + num(iconY + 6) + " l " + num(iconX + 6.8) + " " + num(iconY + 9) + " l f Q");
+    content.push("BT /F2 13 Tf 1 1 1 rg " + num(innerX + 17 + iconW + 9) + " " + num(btnY + btnH / 2 - 4.6) + " Td (YouTube video) Tj ET");
+
     var stream = content.join("\n") + "\n";
-
+    var url = asciiText(ytUrl || YT_CHANNEL);
     var pageRes = "<< /Font << /F1 4 0 R /F2 5 0 R >>" + (drawImg ? " /XObject << /Im1 7 0 R >>" : "") + " >>";
-    var pageObj = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PAGE_W + " " + PAGE_H + "] /Resources " + pageRes +
+    var pageObj = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + num(H) + "] /Resources " + pageRes +
       (url ? " /Annots [8 0 R]" : "") + " /Contents 6 0 R >>";
 
     push("%PDF-1.4\n");
@@ -366,7 +389,7 @@
       push(drawImg.bytes);
       push("\nendstream\nendobj\n");
     }
-    addObj(8, "<< /Type /Annot /Subtype /Link /Rect [" + L + " " + num(y - 4) + " " + num(L + linkW) + " " + num(y + 13) +
+    addObj(8, "<< /Type /Annot /Subtype /Link /Rect [" + num(innerX) + " " + num(btnY) + " " + num(innerX + btnW) + " " + num(btnY + btnH) +
       "] /Border [0 0 0] /A << /S /URI /URI (" + pdfEsc(url) + ") >> >>");
 
     var maxObj = 8;
